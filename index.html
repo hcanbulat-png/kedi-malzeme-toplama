@@ -32,53 +32,55 @@
             left: 50%;
             transform: translate(-50%, -50%);
             background: rgba(255, 255, 255, 0.95);
-            border-radius: 30px;
-            padding: 35px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
             text-align: center;
-            max-width: 550px;
-            width: 90%;
-            border: 5px solid #4FC3F7;
+            max-width: 420px;
+            width: 85%;
+            border: 4px solid #4FC3F7;
             z-index: 200;
         }
 
         h1 {
             font-family: 'Fredoka One', cursive;
             color: #0288D1;
-            font-size: 2.6rem;
-            margin-bottom: 15px;
-            text-shadow: 3px 3px 0px #E1F5FE;
+            font-size: 2rem;
+            margin: 5px 0 10px 0;
+            text-shadow: 2px 2px 0px #E1F5FE;
         }
 
         p {
-            font-size: 1.2rem;
+            font-size: 1rem;
             font-weight: 900;
             color: #555;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
+            line-height: 1.4;
         }
 
         .btn {
             background: #FF7043;
             color: white;
             border: none;
-            padding: 15px 40px;
-            font-size: 1.5rem;
+            padding: 12px 30px;
+            font-size: 1.3rem;
             font-family: 'Fredoka One', cursive;
-            border-radius: 25px;
+            border-radius: 20px;
             cursor: pointer;
-            box-shadow: 0 8px 0 #E64A19;
+            box-shadow: 0 6px 0 #E64A19;
             transition: all 0.1s;
             -webkit-tap-highlight-color: transparent;
         }
 
         .btn:active {
             box-shadow: 0 2px 0 #E64A19;
-            transform: translateY(6px);
+            transform: translateY(4px);
         }
 
+        /* Mobil Uyumlu Üst Bilgi Paneli */
         #hud {
             position: absolute;
-            top: 20px;
+            top: 10px;
             left: 0;
             width: 100%;
             display: flex;
@@ -90,22 +92,22 @@
 
         .hud-box {
             background: rgba(255, 255, 255, 0.9);
-            padding: 10px 18px;
-            border-radius: 20px;
-            border: 3px solid #0288D1;
-            font-size: 1.3rem;
+            padding: 6px 12px;
+            border-radius: 15px;
+            border: 2px solid #0288D1;
+            font-size: 1rem;
             font-weight: 900;
             color: #01579B;
-            box-shadow: 0 5px 0 #0288D1;
+            box-shadow: 0 3px 0 #0288D1;
         }
 
         #cat {
             position: absolute;
-            bottom: 140px;
+            bottom: 110px; /* Telefon butonlarının hemen üzerinde durması için optimize edildi */
             left: 50%;
-            width: 80px;
-            height: 80px;
-            font-size: 70px;
+            width: 65px;
+            height: 65px;
+            font-size: 55px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -120,8 +122,8 @@
 
         @keyframes shakeEffect {
             0%, 100% { transform: translate(0, 0); }
-            20%, 60% { transform: translate(-10px, 0); }
-            40%, 80% { transform: translate(10px, 0); }
+            20%, 60% { transform: translate(-8px, 0); }
+            40%, 80% { transform: translate(8px, 0); }
         }
 
         .falling-item {
@@ -133,34 +135,34 @@
         }
 
         .material-item {
-            font-size: 48px;
+            font-size: 38px;
         }
 
         .danger-item {
             width: 0;
             height: 0;
-            border-left: 22px solid transparent;
-            border-right: 22px solid transparent;
-            border-bottom: 44px solid #D32F2F;
-            filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.2));
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 36px solid #D32F2F;
+            filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.2));
         }
 
-        /* DOKUNMATİK DAİRE BUTONLARI */
+        /* MOBİL İÇİN YUKARIYA KAYDIRILMIŞ BUTONLAR */
         .touch-btn {
             position: absolute;
-            bottom: 25px;
-            width: 90px;
-            height: 90px;
-            background: rgba(255, 255, 255, 0.85);
+            bottom: 20px; /* Ekranın en altına yapışmasını önlemek için ideal mesafe */
+            width: 75px;
+            height: 75px;
+            background: rgba(255, 255, 255, 0.9);
             border: 4px solid #0288D1;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: #0288D1;
             font-weight: bold;
-            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+            box-shadow: 0 5px 8px rgba(0,0,0,0.2);
             z-index: 150;
             -webkit-tap-highlight-color: transparent;
         }
@@ -171,70 +173,64 @@
             transform: scale(0.95);
         }
 
-        #btn-left { left: 30px; }
-        #btn-right { right: 30px; }
+        #btn-left { left: 25px; }
+        #btn-right { right: 25px; }
 
-        /* OYUN SONU YAPILAN EV ALANI (DİNAMİK) */
+        /* TELEFON EKRANINA UYUMLU EV ALANI */
         #house-builder {
-            margin: 20px auto;
-            width: 260px;
-            height: 180px;
+            margin: 10px auto;
+            width: 180px;
+            height: 120px;
             background: #FFFDE7;
-            border: 4px solid #FBC02D;
-            border-radius: 10px;
+            border: 3px solid #FBC02D;
+            border-radius: 8px;
             position: relative;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
         }
 
-        /* Çatı (Üçgen) */
         .built-roof {
             position: absolute;
-            top: -64px;
-            left: -4px;
+            top: -44px;
+            left: -3px;
             width: 0;
             height: 0;
-            border-left: 130px solid transparent;
-            border-right: 130px solid transparent;
-            border-bottom: 60px solid #D84315;
+            border-left: 93px solid transparent;
+            border-right: 93px solid transparent;
+            border-bottom: 42px solid #D84315;
         }
 
-        /* Kapı */
         .built-door {
             position: absolute;
             bottom: 0;
-            left: 110px;
-            width: 40px;
-            height: 70px;
+            left: 75px;
+            width: 30px;
+            height: 50px;
             background: #8D6E63;
-            border-top-left-radius: 5px;
-            border-top-right-radius: 5px;
         }
 
-        /* Pencereler */
         .built-window-1 {
             position: absolute;
-            top: 40px;
-            left: 30px;
-            width: 40px;
-            height: 40px;
+            top: 25px;
+            left: 20px;
+            width: 30px;
+            height: 30px;
             background: #29B6F6;
-            border: 3px solid #FFF;
+            border: 2px solid #FFF;
         }
         .built-window-2 {
             position: absolute;
-            top: 40px;
-            right: 30px;
-            width: 40px;
-            height: 40px;
+            top: 25px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
             background: #29B6F6;
-            border: 3px solid #FFF;
+            border: 2px solid #FFF;
         }
 
-        /* Bahçe Eklentileri (Havuz, Ağaç, Çim vb.) */
-        .built-pool { position: absolute; bottom: -25px; right: -50px; font-size: 45px; }
-        .built-tree { position: absolute; bottom: 0; left: -60px; font-size: 55px; }
-        .built-grass { position: absolute; bottom: -15px; left: 40px; font-size: 30px; }
-        .built-fence { position: absolute; bottom: 0; left: -110px; font-size: 35px; }
+        .built-pool { position: absolute; bottom: -15px; right: -35px; font-size: 32px; }
+        .built-tree { position: absolute; bottom: 0; left: -45px; font-size: 40px; }
+        .built-grass { position: absolute; bottom: -10px; left: 25px; font-size: 22px; }
+        .built-fence { position: absolute; bottom: 0; left: -80px; font-size: 26px; }
 
         .hidden { display: none !important; }
         .invisible-element { opacity: 0; transform: scale(0); transition: all 0.5s ease; }
@@ -243,10 +239,15 @@
 </head>
 <body>
 
+    <!-- SES ELEMENTI -->
+    <audio id="bg-music" loop>
+        <source src="https://actions.google.com/sounds/v1/cartoon/cartoon_cowbell.ogg" type="audio/ogg">
+    </audio>
+
     <!-- 1. GİRİŞ EKRANI -->
     <div id="start-screen" class="screen-container">
-        <h1>Rüya Evi İnşaatı 🐱🏡</h1>
-        <p>Butonları kullanarak kediyi yönet. Havadan düşen çatı, kapı, pencere, havuz ve çimleri toplayarak oyun sonunda kendi evini kur!</p>
+        <h1>Rüya Evi 🐱🏡</h1>
+        <p>Butonları kullanarak kediyi yönet. Malzemeleri topla ve evini kur!</p>
         <button class="btn" id="start-btn">Oyunu Başlat 🚀</button>
     </div>
 
@@ -254,7 +255,7 @@
     <div id="hud" class="hidden">
         <div class="hud-box" id="hud-score">Puan: 0</div>
         <div class="hud-box" id="hud-timer">Süre: 60</div>
-        <div class="hud-box" id="hud-lives">Can: ❤️ ❤️ ❤️</div>
+        <div class="hud-box" id="hud-lives">Can: ❤️❤️❤️</div>
     </div>
 
     <!-- 3. OYUNCU (KEDİ) -->
@@ -263,7 +264,7 @@
     <!-- YUKARIDAN DÜŞENLER İÇİN KONTEYNER -->
     <div id="game-area"></div>
 
-    <!-- 4. TABLET DOKUNMATİK DAİRE BUTONLARI -->
+    <!-- 4. TELEFON DOKUNMATİK DAİRE BUTONLARI -->
     <div id="btn-left" class="touch-btn hidden">←</div>
     <div id="btn-right" class="touch-btn hidden">→</div>
 
@@ -272,7 +273,6 @@
         <h1>Evin Hazır! 🏡</h1>
         <p id="final-score-text">Topladığın Puan: 0</p>
         
-        <!-- Dinamik Ev İnşa Alanı -->
         <div id="house-builder">
             <div id="part-roof" class="built-roof invisible-element"></div>
             <div id="part-door" class="built-door invisible-element"></div>
@@ -284,7 +284,7 @@
             <div id="part-fence" class="built-fence invisible-element">🪵</div>
         </div>
 
-        <button class="btn" id="restart-btn" style="margin-top:20px;">Yeniden Oyna 🔄</button>
+        <button class="btn" id="restart-btn" style="margin-top:10px;">Yeniden Oyna 🔄</button>
     </div>
 
     <script>
@@ -293,6 +293,7 @@
         const hud = document.getElementById('hud');
         const btnLeft = document.getElementById('btn-left');
         const btnRight = document.getElementById('btn-right');
+        const bgMusic = document.getElementById('bg-music');
         
         let score = 0;
         let timeLeft = 60;
@@ -300,10 +301,9 @@
         let gameActive = false;
         
         let catX = window.innerWidth / 2;
-        const catSpeed = 13; 
+        const catSpeed = window.innerWidth < 500 ? 9 : 13; // Telefon ekranlarında kedi kontrolü hassasiyeti ayarı
         let moveDirection = 0; 
 
-        // Genişletilmiş Malzeme Listesi (Çatı, Kapı, Pencere, Ağaç, Havuz, Çim, Çit)
         const materials = ['🧱', '🚪', '🪟', '🌳', '🏊‍♂️', '🌱', '🪵']; 
         
         let gameLoopInterval;
@@ -335,7 +335,10 @@
             document.getElementById('start-screen').classList.add('hidden');
             document.getElementById('game-over-screen').classList.add('hidden');
             
-            // Tüm ev parçalarını tekrar görünmez yap
+            // Müziği oynat (Kullanıcı etkileşimi şart olduğu için tam burada tetikliyoruz)
+            bgMusic.currentTime = 0;
+            bgMusic.play().catch(e => console.log("Müzik çalma yetkisi bekleniyor..."));
+
             const parts = ['part-roof', 'part-door', 'part-win1', 'part-win2', 'part-tree', 'part-pool', 'part-grass', 'part-fence'];
             parts.forEach(p => document.getElementById(p).classList.remove('visible-element'));
 
@@ -356,7 +359,7 @@
             gameActive = true;
 
             gameLoopInterval = setInterval(updateGame, 20); 
-            spawnInterval = setInterval(spawnItem, 500); // Malzemeler biraz daha bol yağsın diye süre kısaltıldı   
+            spawnInterval = setInterval(spawnItem, 600);    
             countdownInterval = setInterval(countdown, 1000); 
         }
 
@@ -365,7 +368,7 @@
             document.getElementById('hud-timer').innerText = `Süre: ${timeLeft}`;
             
             let heartString = '';
-            for(let i=0; i<lives; i++) heartString += '❤️ ';
+            for(let i=0; i<lives; i++) heartString += '❤️';
             document.getElementById('hud-lives').innerText = `Can: ${heartString || '💀'}`;
         }
 
@@ -381,9 +384,9 @@
         function updateGame() {
             if (!gameActive) return;
 
-            if (moveDirection === -1 && catX > 40) {
+            if (moveDirection === -1 && catX > 30) {
                 catX -= catSpeed;
-            } else if (moveDirection === 1 && catX < window.innerWidth - 40) {
+            } else if (moveDirection === 1 && catX < window.innerWidth - 30) {
                 catX += catSpeed;
             }
             cat.style.left = catX + 'px';
@@ -435,7 +438,6 @@
             const item = document.createElement('div');
             item.classList.add('falling-item');
             
-            // %20 Üçgen tehlikesi, %80 ev/bahçe malzemesi
             const isDanger = Math.random() < 0.20;
             
             if (isDanger) {
@@ -445,21 +447,23 @@
                 item.innerText = materials[Math.floor(Math.random() * materials.length)];
             }
 
-            const randomX = Math.random() * (window.innerWidth - 60) + 10;
+            const randomX = Math.random() * (window.innerWidth - 50) + 10;
             item.style.left = randomX + 'px';
             item.style.top = '-60px'; 
             
-            item.dataset.speed = Math.random() * 3 + 4.5; 
+            item.dataset.speed = Math.random() * 2.5 + 4; 
 
             gameArea.appendChild(item);
         }
 
-        // Oyunu Bitirme ve Animasyonlu Ev Kurma Mekanizması
         function endGame() {
             gameActive = false;
             clearInterval(gameLoopInterval);
             clearInterval(spawnInterval);
             clearInterval(countdownInterval);
+
+            // Oyunu bitirince müziği durdur
+            bgMusic.pause();
 
             hud.classList.add('hidden');
             cat.classList.add('hidden');
@@ -470,8 +474,6 @@
             document.getElementById('final-score-text').innerText = `Topladığın Puan: ${score} 🏆`;
             document.getElementById('game-over-screen').classList.remove('hidden');
 
-            // PUANA GÖRE EVİN PARÇALARINI SIRAYLA İNŞA ETME (Çocuklara ödül mekanizması)
-            // Her 50 puanda bir yeni bir nesne canlanacak
             setTimeout(() => { if(score >= 10)  document.getElementById('part-door').classList.add('visible-element'); }, 300);
             setTimeout(() => { if(score >= 40)  document.getElementById('part-roof').classList.add('visible-element'); }, 700);
             setTimeout(() => { if(score >= 80)  document.getElementById('part-win1').classList.add('visible-element'); }, 1100);
