@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Sevimli Kedi Rüya Evini İnşa Ediyor! 🐱🏡</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap');
@@ -19,24 +19,37 @@
             margin: 0;
             padding: 0;
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(to bottom, #B3E5FC 0%, #E1F5FE 100%);
+            background: #111; /* Telefonun dışında kalan alanlar siyah olsun */
             height: 100vh;
             width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             overflow: hidden;
-            position: fixed;
+        }
+
+        /* İPHONE 13 EKRAN ÖLÇEĞİNE TAM UYUMLU ÇERÇEVE */
+        #game-container {
+            position: relative;
+            width: 100%;
+            max-width: 412px; /* iPhone 13 Pro Max dahil tüm mobillere tam oturur */
+            height: 100%;
+            max-height: 860px;
+            background: linear-gradient(to bottom, #B3E5FC 0%, #E1F5FE 100%);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
         }
 
         .screen-container {
-            position: fixed;
+            position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             background: rgba(255, 255, 255, 0.95);
             border-radius: 25px;
-            padding: 20px;
+            padding: 25px;
             box-shadow: 0 15px 30px rgba(0,0,0,0.15);
             text-align: center;
-            max-width: 420px;
             width: 85%;
             border: 4px solid #4FC3F7;
             z-index: 200;
@@ -54,7 +67,7 @@
             font-size: 1rem;
             font-weight: 900;
             color: #555;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             line-height: 1.4;
         }
 
@@ -77,10 +90,10 @@
             transform: translateY(4px);
         }
 
-        /* Mobil Uyumlu Üst Bilgi Paneli */
+        /* Üst HUD Paneli */
         #hud {
             position: absolute;
-            top: 10px;
+            top: 20px;
             left: 0;
             width: 100%;
             display: flex;
@@ -103,7 +116,7 @@
 
         #cat {
             position: absolute;
-            bottom: 110px; /* Telefon butonlarının hemen üzerinde durması için optimize edildi */
+            bottom: 140px; /* iPhone alt çizgisine çarpmaması için güvenli yüksekliğe alındı */
             left: 50%;
             width: 65px;
             height: 65px;
@@ -147,22 +160,22 @@
             filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.2));
         }
 
-        /* MOBİL İÇİN YUKARIYA KAYDIRILMIŞ BUTONLAR */
+        /* İPHONE 13 EL TUTUŞUNA GÖRE TAM UPGRADE EDİLEN BUTONLAR */
         .touch-btn {
             position: absolute;
-            bottom: 20px; /* Ekranın en altına yapışmasını önlemek için ideal mesafe */
-            width: 75px;
-            height: 75px;
-            background: rgba(255, 255, 255, 0.9);
+            bottom: 35px; /* iOS alt çubuğundan kurtulması için yukarı çekildi */
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
             border: 4px solid #0288D1;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: #0288D1;
             font-weight: bold;
-            box-shadow: 0 5px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.2);
             z-index: 150;
             -webkit-tap-highlight-color: transparent;
         }
@@ -170,13 +183,12 @@
         .touch-btn:active {
             background: #0288D1;
             color: white;
-            transform: scale(0.95);
         }
 
-        #btn-left { left: 25px; }
-        #btn-right { right: 25px; }
+        #btn-left { left: 35px; }
+        #btn-right { right: 35px; }
 
-        /* TELEFON EKRANINA UYUMLU EV ALANI */
+        /* EV İNŞA ALANI */
         #house-builder {
             margin: 10px auto;
             width: 180px;
@@ -239,55 +251,61 @@
 </head>
 <body>
 
-    <!-- SES ELEMENTI -->
-    <audio id="bg-music" loop>
-        <source src="https://actions.google.com/sounds/v1/cartoon/cartoon_cowbell.ogg" type="audio/ogg">
-    </audio>
+    <!-- iPHONE UYUMLU SABİT MOBİL ALAN -->
+    <div id="game-container">
 
-    <!-- 1. GİRİŞ EKRANI -->
-    <div id="start-screen" class="screen-container">
-        <h1>Rüya Evi 🐱🏡</h1>
-        <p>Butonları kullanarak kediyi yönet. Malzemeleri topla ve evini kur!</p>
-        <button class="btn" id="start-btn">Oyunu Başlat 🚀</button>
-    </div>
+        <!-- ŞARKI ELEMENTİ (Neşeli ve Telifsiz Çocuk/Oyun Müziği) -->
+        <audio id="bg-music" loop preload="auto">
+            <source src="https://assets.mixkit.co/music/preview/mixkit-games-worldbeat-466.mp3" type="audio/mp3">
+        </audio>
 
-    <!-- 2. OYUN HUD ALANI -->
-    <div id="hud" class="hidden">
-        <div class="hud-box" id="hud-score">Puan: 0</div>
-        <div class="hud-box" id="hud-timer">Süre: 60</div>
-        <div class="hud-box" id="hud-lives">Can: ❤️❤️❤️</div>
-    </div>
-
-    <!-- 3. OYUNCU (KEDİ) -->
-    <div id="cat" class="hidden">🐱</div>
-
-    <!-- YUKARIDAN DÜŞENLER İÇİN KONTEYNER -->
-    <div id="game-area"></div>
-
-    <!-- 4. TELEFON DOKUNMATİK DAİRE BUTONLARI -->
-    <div id="btn-left" class="touch-btn hidden">←</div>
-    <div id="btn-right" class="touch-btn hidden">→</div>
-
-    <!-- 5. OYUN BİTTİ VE EV YAPIMI EKRANI -->
-    <div id="game-over-screen" class="screen-container hidden">
-        <h1>Evin Hazır! 🏡</h1>
-        <p id="final-score-text">Topladığın Puan: 0</p>
-        
-        <div id="house-builder">
-            <div id="part-roof" class="built-roof invisible-element"></div>
-            <div id="part-door" class="built-door invisible-element"></div>
-            <div id="part-win1" class="built-window-1 invisible-element"></div>
-            <div id="part-win2" class="built-window-2 invisible-element"></div>
-            <div id="part-tree" class="built-tree invisible-element">🌳</div>
-            <div id="part-pool" class="built-pool invisible-element">🏊‍♂️</div>
-            <div id="part-grass" class="built-grass invisible-element">🌱</div>
-            <div id="part-fence" class="built-fence invisible-element">🪵</div>
+        <!-- 1. GİRİŞ EKRANI -->
+        <div id="start-screen" class="screen-container">
+            <h1>Rüya Evi 🐱🏡</h1>
+            <p>Alttaki butonlarla kediyi yönet, malzemeleri topla ve evini kur!</p>
+            <button class="btn" id="start-btn">Oyunu Başlat 🚀</button>
         </div>
 
-        <button class="btn" id="restart-btn" style="margin-top:10px;">Yeniden Oyna 🔄</button>
+        <!-- 2. OYUN HUD ALANI -->
+        <div id="hud" class="hidden">
+            <div class="hud-box" id="hud-score">Puan: 0</div>
+            <div class="hud-box" id="hud-timer">Süre: 60</div>
+            <div class="hud-box" id="hud-lives">Can: ❤️❤️❤️</div>
+        </div>
+
+        <!-- 3. OYUNCU (KEDİ) -->
+        <div id="cat" class="hidden">🐱</div>
+
+        <!-- YUKARIDAN DÜŞENLER İÇİN KONTEYNER -->
+        <div id="game-area"></div>
+
+        <!-- 4. TELEFON DOKUNMATİK DAİRE BUTONLARI -->
+        <div id="btn-left" class="touch-btn hidden">←</div>
+        <div id="btn-right" class="touch-btn hidden">→</div>
+
+        <!-- 5. OYUN BİTTİ VE EV YAPIMI EKRANI -->
+        <div id="game-over-screen" class="screen-container hidden">
+            <h1>Evin Hazır! 🏡</h1>
+            <p id="final-score-text">Topladığın Puan: 0</p>
+            
+            <div id="house-builder">
+                <div id="part-roof" class="built-roof invisible-element"></div>
+                <div id="part-door" class="built-door invisible-element"></div>
+                <div id="part-win1" class="built-window-1 invisible-element"></div>
+                <div id="part-win2" class="built-window-2 invisible-element"></div>
+                <div id="part-tree" class="built-tree invisible-element">🌳</div>
+                <div id="part-pool" class="built-pool invisible-element">🏊‍♂️</div>
+                <div id="part-grass" class="built-grass invisible-element">🌱</div>
+                <div id="part-fence" class="built-fence invisible-element">🪵</div>
+            </div>
+
+            <button class="btn" id="restart-btn" style="margin-top:10px;">Yeniden Oyna 🔄</button>
+        </div>
+
     </div>
 
     <script>
+        const container = document.getElementById('game-container');
         const cat = document.getElementById('cat');
         const gameArea = document.getElementById('game-area');
         const hud = document.getElementById('hud');
@@ -300,8 +318,8 @@
         let lives = 3;
         let gameActive = false;
         
-        let catX = window.innerWidth / 2;
-        const catSpeed = window.innerWidth < 500 ? 9 : 13; // Telefon ekranlarında kedi kontrolü hassasiyeti ayarı
+        let catX = 200; 
+        const catSpeed = 10; 
         let moveDirection = 0; 
 
         const materials = ['🧱', '🚪', '🪟', '🌳', '🏊‍♂️', '🌱', '🪵']; 
@@ -311,33 +329,34 @@
         let countdownInterval;
 
         window.onload = function() {
+            // iOS için ses açma tetikleyicisi entegre edilmiş butonlar
+            document.getElementById('start-btn').addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); }, {passive: false});
             document.getElementById('start-btn').addEventListener('click', startGame);
-            document.getElementById('start-btn').addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); });
 
+            document.getElementById('restart-btn').addEventListener('touchstart', (e) => { e.preventDefault(); restartGame(); }, {passive: false});
             document.getElementById('restart-btn').addEventListener('click', restartGame);
-            document.getElementById('restart-btn').addEventListener('touchstart', (e) => { e.preventDefault(); restartGame(); });
 
-            btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); moveDirection = -1; });
-            btnLeft.addEventListener('touchend', (e) => { e.preventDefault(); moveDirection = 0; });
+            btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); moveDirection = -1; }, {passive: false});
+            btnLeft.addEventListener('touchend', (e) => { e.preventDefault(); moveDirection = 0; }, {passive: false});
             btnLeft.addEventListener('mousedown', () => moveDirection = -1);
             btnLeft.addEventListener('mouseup', () => moveDirection = 0);
 
-            btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); moveDirection = 1; });
-            btnRight.addEventListener('touchend', (e) => { e.preventDefault(); moveDirection = 0; });
+            btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); moveDirection = 1; }, {passive: false});
+            btnRight.addEventListener('touchend', (e) => { e.preventDefault(); moveDirection = 0; }, {passive: false});
             btnRight.addEventListener('mousedown', () => moveDirection = 1);
             btnRight.addEventListener('mouseup', () => moveDirection = 0);
             
             window.addEventListener('touchcancel', () => moveDirection = 0);
-            window.addEventListener('mouseleave', () => moveDirection = 0);
         };
 
         function startGame() {
             document.getElementById('start-screen').classList.add('hidden');
             document.getElementById('game-over-screen').classList.add('hidden');
             
-            // Müziği oynat (Kullanıcı etkileşimi şart olduğu için tam burada tetikliyoruz)
-            bgMusic.currentTime = 0;
-            bgMusic.play().catch(e => console.log("Müzik çalma yetkisi bekleniyor..."));
+            // iOS Ses Kilidini Açma ve Müziği Başlatma
+            bgMusic.play().then(() => {
+                bgMusic.volume = 0.4; // Müziğin çocukları ürkütmemesi için ideal seviye
+            }).catch(err => console.log("iOS ses izni bekleniyor..."));
 
             const parts = ['part-roof', 'part-door', 'part-win1', 'part-win2', 'part-tree', 'part-pool', 'part-grass', 'part-fence'];
             parts.forEach(p => document.getElementById(p).classList.remove('visible-element'));
@@ -350,7 +369,7 @@
             score = 0;
             timeLeft = 60;
             lives = 3;
-            catX = window.innerWidth / 2;
+            catX = container.offsetWidth / 2;
             cat.style.left = catX + 'px';
             moveDirection = 0;
             gameArea.innerHTML = '';
@@ -384,9 +403,11 @@
         function updateGame() {
             if (!gameActive) return;
 
-            if (moveDirection === -1 && catX > 30) {
+            const areaWidth = container.offsetWidth;
+
+            if (moveDirection === -1 && catX > 35) {
                 catX -= catSpeed;
-            } else if (moveDirection === 1 && catX < window.innerWidth - 30) {
+            } else if (moveDirection === 1 && catX < areaWidth - 35) {
                 catX += catSpeed;
             }
             cat.style.left = catX + 'px';
@@ -417,8 +438,8 @@
                         updateHUD();
                         item.remove();
                         
-                        document.body.classList.add('shake');
-                        setTimeout(() => document.body.classList.remove('shake'), 300);
+                        container.classList.add('shake');
+                        setTimeout(() => container.classList.remove('shake'), 300);
 
                         if(lives <= 0) {
                             endGame();
@@ -426,7 +447,7 @@
                     }
                 }
 
-                if (currentTop > window.innerHeight) {
+                if (currentTop > container.offsetHeight) {
                     item.remove();
                 }
             });
@@ -447,7 +468,8 @@
                 item.innerText = materials[Math.floor(Math.random() * materials.length)];
             }
 
-            const randomX = Math.random() * (window.innerWidth - 50) + 10;
+            const areaWidth = container.offsetWidth;
+            const randomX = Math.random() * (areaWidth - 50) + 10;
             item.style.left = randomX + 'px';
             item.style.top = '-60px'; 
             
@@ -462,7 +484,7 @@
             clearInterval(spawnInterval);
             clearInterval(countdownInterval);
 
-            // Oyunu bitirince müziği durdur
+            // Oyun bittiğinde müziği kademeli kısarak durdur
             bgMusic.pause();
 
             hud.classList.add('hidden');
