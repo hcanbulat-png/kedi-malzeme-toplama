@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <title>Sevimli Kedi Rüya Evini İnşa Ediyor! 🐱🏡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(to bottom, #B3E5FC 0%, #E1F5FE 100%);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: fixed;
+        }
+
+        .screen-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            border: 5px solid #4FC3F7;
+            z-index: 200;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #0288D1;
+            font-size: 2.6rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0px #E1F5FE;
+        }
+
+        p {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #FF7043;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #E64A19;
+            transition: all 0.1s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            box-shadow: 0 2px 0 #E64A19;
+            transform: translateY(6px);
+        }
+
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .hud-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: 3px solid #0288D1;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #01579B;
+            box-shadow: 0 5px 0 #0288D1;
+        }
+
+        #cat {
+            position: absolute;
+            bottom: 140px;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            font-size: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(-50%);
+            transition: transform 0.05s linear;
+            z-index: 50;
+        }
+
+        .shake {
+            animation: shakeEffect 0.3s ease-in-out;
+        }
+
+        @keyframes shakeEffect {
+            0%, 100% { transform: translate(0, 0); }
+            20%, 60% { transform: translate(-10px, 0); }
+            40%, 80% { transform: translate(10px, 0); }
+        }
+
+        .falling-item {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 40;
+        }
+
+        .material-item {
+            font-size: 48px;
+        }
+
+        .danger-item {
+            width: 0;
+            height: 0;
+            border-left: 22px solid transparent;
+            border-right: 22px solid transparent;
+            border-bottom: 44px solid #D32F2F;
+            filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.2));
+        }
+
+        /* DOKUNMATİK DAİRE BUTONLARI */
+        .touch-btn {
+            position: absolute;
+            bottom: 25px;
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 4px solid #0288D1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: #0288D1;
+            font-weight: bold;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+            z-index: 150;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .touch-btn:active {
+            background: #0288D1;
+            color: white;
+            transform: scale(0.95);
+        }
+
+        #btn-left { left: 30px; }
+        #btn-right { right: 30px; }
+
+        /* OYUN SONU YAPILAN EV ALANI (DİNAMİK) */
+        #house-builder {
+            margin: 20px auto;
+            width: 260px;
+            height: 180px;
+            background: #FFFDE7;
+            border: 4px solid #FBC02D;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Çatı (Üçgen) */
+        .built-roof {
+            position: absolute;
+            top: -64px;
+            left: -4px;
+            width: 0;
+            height: 0;
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+            border-bottom: 60px solid #D84315;
+        }
+
+        /* Kapı */
+        .built-door {
+            position: absolute;
+            bottom: 0;
+            left: 110px;
+            width: 40px;
+            height: 70px;
+            background: #8D6E63;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+        }
+
+        /* Pencereler */
+        .built-window-1 {
+            position: absolute;
+            top: 40px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+            background: #29B6F6;
+            border: 3px solid #FFF;
+        }
+        .built-window-2 {
+            position: absolute;
+            top: 40px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: #29B6F6;
+            border: 3px solid #FFF;
+        }
+
+        /* Bahçe Eklentileri (Havuz, Ağaç, Çim vb.) */
+        .built-pool { position: absolute; bottom: -25px; right: -50px; font-size: 45px; }
+        .built-tree { position: absolute; bottom: 0; left: -60px; font-size: 55px; }
+        .built-grass { position: absolute; bottom: -15px; left: 40px; font-size: 30px; }
+        .built-fence { position: absolute; bottom: 0; left: -110px; font-size: 35px; }
+
+        .hidden { display: none !important; }
+        .invisible-element { opacity: 0; transform: scale(0); transition: all 0.5s ease; }
+        .visible-element { opacity: 1; transform: scale(1); }
+    </style>
+</head>
+<body>
+
+    <!-- 1. GİRİŞ EKRANI -->
+    <div id="start-screen" class="screen-container">
+        <h1>Rüya Evi İnşaatı 🐱🏡</h1>
+        <p>Butonları kullanarak kediyi yönet. Havadan düşen çatı, kapı, pencere, havuz ve çimleri toplayarak oyun sonunda kendi evini kur!</p>
+        <button class="btn" id="start-btn">Oyunu Başlat 🚀</button>
+    </div>
+
+    <!-- 2. OYUN HUD ALANI -->
+    <div id="hud" class="hidden">
+        <div class="hud-box" id="hud-score">Puan: 0</div>
+        <div class="hud-box" id="hud-timer">Süre: 60</div>
+        <div class="hud-box" id="hud-lives">Can: ❤️ ❤️ ❤️</div>
+    </div>
+
+    <!-- 3. OYUNCU (KEDİ) -->
+    <div id="cat" class="hidden">🐱</div>
+
+    <!-- YUKARIDAN DÜŞENLER İÇİN KONTEYNER -->
+    <div id="game-area"></div>
+
+    <!-- 4. TABLET DOKUNMATİK DAİRE BUTONLARI -->
+    <div id="btn-left" class="touch-btn hidden">←</div>
+    <div id="btn-right" class="touch-btn hidden">→</div>
+
+    <!-- 5. OYUN BİTTİ VE EV YAPIMI EKRANI -->
+    <div id="game-over-screen" class="screen-container hidden">
+        <h1>Evin Hazır! 🏡</h1>
+        <p id="final-score-text">Topladığın Puan: 0</p>
+        
+        <!-- Dinamik Ev İnşa Alanı -->
+        <div id="house-builder">
+            <div id="part-roof" class="built-roof invisible-element"></div>
+            <div id="part-door" class="built-door invisible-element"></div>
+            <div id="part-win1" class="built-window-1 invisible-element"></div>
+            <div id="part-win2" class="built-window-2 invisible-element"></div>
+            <div id="part-tree" class="built-tree invisible-element">🌳</div>
+            <div id="part-pool" class="built-pool invisible-element">🏊‍♂️</div>
+            <div id="part-grass" class="built-grass invisible-element">🌱</div>
+            <div id="part-fence" class="built-fence invisible-element">🪵</div>
+        </div>
+
+        <button class="btn" id="restart-btn" style="margin-top:20px;">Yeniden Oyna 🔄</button>
+    </div>
+
+    <script>
+        const cat = document.getElementById('cat');
+        const gameArea = document.getElementById('game-area');
+        const hud = document.getElementById('hud');
+        const btnLeft = document.getElementById('btn-left');
+        const btnRight = document.getElementById('btn-right');
+        
+        let score = 0;
+        let timeLeft = 60;
+        let lives = 3;
+        let gameActive = false;
+        
+        let catX = window.innerWidth / 2;
+        const catSpeed = 13; 
+        let moveDirection = 0; 
+
+        // Genişletilmiş Malzeme Listesi (Çatı, Kapı, Pencere, Ağaç, Havuz, Çim, Çit)
+        const materials = ['🧱', '🚪', '🪟', '🌳', '🏊‍♂️', '🌱', '🪵']; 
+        
+        let gameLoopInterval;
+        let spawnInterval;
+        let countdownInterval;
+
+        window.onload = function() {
+            document.getElementById('start-btn').addEventListener('click', startGame);
+            document.getElementById('start-btn').addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); });
+
+            document.getElementById('restart-btn').addEventListener('click', restartGame);
+            document.getElementById('restart-btn').addEventListener('touchstart', (e) => { e.preventDefault(); restartGame(); });
+
+            btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); moveDirection = -1; });
+            btnLeft.addEventListener('touchend', (e) => { e.preventDefault(); moveDirection = 0; });
+            btnLeft.addEventListener('mousedown', () => moveDirection = -1);
+            btnLeft.addEventListener('mouseup', () => moveDirection = 0);
+
+            btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); moveDirection = 1; });
+            btnRight.addEventListener('touchend', (e) => { e.preventDefault(); moveDirection = 0; });
+            btnRight.addEventListener('mousedown', () => moveDirection = 1);
+            btnRight.addEventListener('mouseup', () => moveDirection = 0);
+            
+            window.addEventListener('touchcancel', () => moveDirection = 0);
+            window.addEventListener('mouseleave', () => moveDirection = 0);
+        };
+
+        function startGame() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-over-screen').classList.add('hidden');
+            
+            // Tüm ev parçalarını tekrar görünmez yap
+            const parts = ['part-roof', 'part-door', 'part-win1', 'part-win2', 'part-tree', 'part-pool', 'part-grass', 'part-fence'];
+            parts.forEach(p => document.getElementById(p).classList.remove('visible-element'));
+
+            hud.classList.remove('hidden');
+            cat.classList.remove('hidden');
+            btnLeft.classList.remove('hidden');
+            btnRight.classList.remove('hidden');
+            
+            score = 0;
+            timeLeft = 60;
+            lives = 3;
+            catX = window.innerWidth / 2;
+            cat.style.left = catX + 'px';
+            moveDirection = 0;
+            gameArea.innerHTML = '';
+            
+            updateHUD();
+            gameActive = true;
+
+            gameLoopInterval = setInterval(updateGame, 20); 
+            spawnInterval = setInterval(spawnItem, 500); // Malzemeler biraz daha bol yağsın diye süre kısaltıldı   
+            countdownInterval = setInterval(countdown, 1000); 
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-score').innerText = `Puan: ${score}`;
+            document.getElementById('hud-timer').innerText = `Süre: ${timeLeft}`;
+            
+            let heartString = '';
+            for(let i=0; i<lives; i++) heartString += '❤️ ';
+            document.getElementById('hud-lives').innerText = `Can: ${heartString || '💀'}`;
+        }
+
+        function countdown() {
+            if (!gameActive) return;
+            timeLeft--;
+            updateHUD();
+            if(timeLeft <= 0) {
+                endGame();
+            }
+        }
+
+        function updateGame() {
+            if (!gameActive) return;
+
+            if (moveDirection === -1 && catX > 40) {
+                catX -= catSpeed;
+            } else if (moveDirection === 1 && catX < window.innerWidth - 40) {
+                catX += catSpeed;
+            }
+            cat.style.left = catX + 'px';
+
+            const items = document.querySelectorAll('.falling-item');
+            const catRect = cat.getBoundingClientRect();
+
+            items.forEach(item => {
+                let currentTop = parseFloat(item.style.top);
+                let speed = parseFloat(item.dataset.speed);
+                currentTop += speed;
+                item.style.top = currentTop + 'px';
+
+                const itemRect = item.getBoundingClientRect();
+                
+                if (
+                    itemRect.left < catRect.right &&
+                    itemRect.right > catRect.left &&
+                    itemRect.top < catRect.bottom &&
+                    itemRect.bottom > catRect.top
+                ) {
+                    if (item.classList.contains('material-item')) {
+                        score += 10;
+                        updateHUD();
+                        item.remove();
+                    } else if (item.classList.contains('danger-item')) {
+                        lives--;
+                        updateHUD();
+                        item.remove();
+                        
+                        document.body.classList.add('shake');
+                        setTimeout(() => document.body.classList.remove('shake'), 300);
+
+                        if(lives <= 0) {
+                            endGame();
+                        }
+                    }
+                }
+
+                if (currentTop > window.innerHeight) {
+                    item.remove();
+                }
+            });
+        }
+
+        function spawnItem() {
+            if (!gameActive) return;
+
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            
+            // %20 Üçgen tehlikesi, %80 ev/bahçe malzemesi
+            const isDanger = Math.random() < 0.20;
+            
+            if (isDanger) {
+                item.classList.add('danger-item');
+            } else {
+                item.classList.add('material-item');
+                item.innerText = materials[Math.floor(Math.random() * materials.length)];
+            }
+
+            const randomX = Math.random() * (window.innerWidth - 60) + 10;
+            item.style.left = randomX + 'px';
+            item.style.top = '-60px'; 
+            
+            item.dataset.speed = Math.random() * 3 + 4.5; 
+
+            gameArea.appendChild(item);
+        }
+
+        // Oyunu Bitirme ve Animasyonlu Ev Kurma Mekanizması
+        function endGame() {
+            gameActive = false;
+            clearInterval(gameLoopInterval);
+            clearInterval(spawnInterval);
+            clearInterval(countdownInterval);
+
+            hud.classList.add('hidden');
+            cat.classList.add('hidden');
+            btnLeft.classList.add('hidden');
+            btnRight.classList.add('hidden');
+            gameArea.innerHTML = '';
+
+            document.getElementById('final-score-text').innerText = `Topladığın Puan: ${score} 🏆`;
+            document.getElementById('game-over-screen').classList.remove('hidden');
+
+            // PUANA GÖRE EVİN PARÇALARINI SIRAYLA İNŞA ETME (Çocuklara ödül mekanizması)
+            // Her 50 puanda bir yeni bir nesne canlanacak
+            setTimeout(() => { if(score >= 10)  document.getElementById('part-door').classList.add('visible-element'); }, 300);
+            setTimeout(() => { if(score >= 40)  document.getElementById('part-roof').classList.add('visible-element'); }, 700);
+            setTimeout(() => { if(score >= 80)  document.getElementById('part-win1').classList.add('visible-element'); }, 1100);
+            setTimeout(() => { if(score >= 120) document.getElementById('part-win2').classList.add('visible-element'); }, 1500);
+            setTimeout(() => { if(score >= 160) document.getElementById('part-tree').classList.add('visible-element'); }, 1900);
+            setTimeout(() => { if(score >= 200) document.getElementById('part-grass').classList.add('visible-element'); }, 2300);
+            setTimeout(() => { if(score >= 240) document.getElementById('part-pool').classList.add('visible-element'); }, 2700);
+            setTimeout(() => { if(score >= 280) document.getElementById('part-fence').classList.add('visible-element'); }, 3100);
+        }
+
+        function restartGame() {
+            startGame();
+        }
+    </script>
+</body>
+</html>
